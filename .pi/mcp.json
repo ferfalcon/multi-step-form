@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vercel": {
+      "url": "https://mcp.vercel.com",
+      "exposure": "codemode"
+    },
+    "neon": {
+      "url": "https://mcp.neon.tech/mcp?readonly=true&projectId=late-pine-58247998",
+      "exposure": "codemode"
+    }
+  }
+}
