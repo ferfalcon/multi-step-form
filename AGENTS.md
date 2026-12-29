@@ -65,6 +65,22 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Implement responsive components.
 - NEVER consume Figma AI credits without explicit user approval.
 
+### Figma delegation via Herdr
+
+- Pi is the primary development harness.
+- Delegate tasks requiring Figma MCP to Codex through Herdr.
+- Before issuing any Herdr control commands, verify that `HERDR_ENV=1`.
+- Load and follow the official Herdr skill by running `herdr --skill`.
+- Reuse the existing `figma-specialist` Codex agent when it is available and appropriate.
+- Otherwise, create a sibling pane that preserves the current working directory and user focus, then start a Codex agent named `figma-specialist`.
+- Use the official Figma MCP server configured in Codex.
+- Submit the delegated task, wait for completion, retrieve the response, and integrate the results.
+- If Herdr is unavailable, inform the user rather than attempting an alternative Figma integration.
+- Preserve existing design conventions, components, variables, and text styles; make components responsive.
+- Never consume Figma AI credits without the user's explicit permission.
+- Do not modify the Figma source unless the user requests it.
+- Do not approve authorization dialogs on the user's behalf.
+
 ### Approval boundaries
 
 Explicit approval is required for destructive operations, production
