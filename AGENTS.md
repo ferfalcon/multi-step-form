@@ -110,3 +110,22 @@ they are within the requested task.
 - Do not automatically pull, replace or overwrite environment files.
 - Never change billing plans without explicit approval.
 - Preserve the existing MCP configurations and access restrictions.
+
+### Modern Web Guidance
+
+- Consult Modern Web Guidance before implementing HTML, CSS
+  or browser-side JavaScript functionality.
+- Use the pinned CLI version `modern-web-guidance@1.0.5`.
+- Never execute `modern-web-guidance@latest` automatically.
+- Disable telemetry when invoking the CLI.
+- Preserve the upstream skill-version argument when searching.
+- Do not create wildcard command allowlists or bypass existing
+  execution approval requirements.
+- Do not use the CLI to install, update or remove skills without
+  explicit approval.
+- Inspect supporting scripts before executing them.
+- Run legacy-scan only when explicitly requested and approved.
+- If CLI execution is unavailable, consult the local Markdown
+  guides in `.agents/skills/modern-web-guidance/guides/`.
+- Respect browser compatibility and progressive enhancement.
+- Project operational rules take precedence over skill instructions.
