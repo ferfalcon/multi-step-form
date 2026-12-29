@@ -91,3 +91,22 @@ Tool availability does not constitute authorization.
 Routine local implementation, documentation, linting, testing and
 non-destructive inspection do not require additional approval when
 they are within the requested task.
+
+## Agent Skills
+
+- Shared project skills are installed in `.agents/skills/`.
+- Pi and Codex use the same project-level skills.
+- Manage skills using the Skills CLI and `skills-lock.json`.
+- Do not install, remove or update skills without explicit approval.
+- Project operational rules take precedence over skill instructions.
+- Use skills as technical guidance, not as authorization to perform
+  external operations.
+- Stage only files relevant to the requested task. Avoid `git add .`.
+- Verify the deployment target before pushing to a deployment-enabled
+  branch.
+- Never create anonymous or temporary Vercel deployments.
+- Do not create fallback Neon projects or switch database branches
+  without explicit approval.
+- Do not automatically pull, replace or overwrite environment files.
+- Never change billing plans without explicit approval.
+- Preserve the existing MCP configurations and access restrictions.
