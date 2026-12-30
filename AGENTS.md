@@ -16,6 +16,31 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Project Resources
+
+These are the canonical resources for this project. Use them when interacting with external platforms.
+
+| Resource | Location |
+|---|---|
+| GitHub repository | https://github.com/ferfalcon/multi-step-form |
+| Live website | https://multi-step-form-ferfalcon.vercel.app/ |
+| Vercel project | https://vercel.com/fer-falcons-team/multi-step-form |
+| Neon project and branch | https://console.neon.tech/app/projects/late-pine-58247998/branches/br-wispy-butterfly-b6i6qfi4 |
+| Figma design source | https://www.figma.com/design/b8lzPM3WIObE0L6Fh6zV6N/ |
+
+### Resource identifiers
+
+- GitHub repository: `ferfalcon/multi-step-form`
+- Vercel team: `fer-falcons-team`
+- Vercel project: `multi-step-form`
+- Neon project ID: `late-pine-58247998`
+- Neon branch ID: `br-wispy-butterfly-b6i6qfi4`
+- Figma file key: `b8lzPM3WIObE0L6Fh6zV6N`
+
+Verify resource identities before performing external operations. Do not substitute other projects, branches, deployments, or design files without explicit user approval.
+
+These references identify project resources; they do not grant additional permissions. Follow the existing operational rules and approval requirements.
+
 ## MCP operational rules
 
 ### General
@@ -94,10 +119,13 @@ they are within the requested task.
 
 ## Agent Skills
 
-- Shared project skills are installed in `.agents/skills/`.
-- Pi and Codex use the same project-level skills.
-- Manage skills using the Skills CLI and `skills-lock.json`.
-- Do not install, remove or update skills without explicit approval.
+- Track `skills-lock.json` as the source of truth. Pi and Codex share the
+  restored `.agents/skills/` directory, which is ignored by Git.
+- For missing skills, see the pinned frozen restore command in [README.md](README.md).
+  Get explicit approval before restoring, removing, or updating skills.
+- Verify deliberate skill changes with a clean frozen restore before committing
+  any lockfile update. Keep installed skill files unchanged and out of Git.
+- For redistribution or attribution, read [third-party-licenses.md](docs/agents/third-party-licenses.md).
 - Project operational rules take precedence over skill instructions.
 - Use skills as technical guidance, not as authorization to perform
   external operations.
@@ -110,6 +138,37 @@ they are within the requested task.
 - Do not automatically pull, replace or overwrite environment files.
 - Never change billing plans without explicit approval.
 - Preserve the existing MCP configurations and access restrictions.
+
+### Matt Pocock Skills
+
+- When a skill calls `Skill`, use the harness-native mechanism or read the
+  referenced `.agents/skills/<name>/SKILL.md` directly. Skills marked
+  `disable-model-invocation: true` require explicit user invocation
+  (`/skill:<name>` in Pi).
+- When a skill requires a fresh context, verify `HERDR_ENV=1`, follow
+  `herdr --skill`, and start a fresh session in a sibling pane without
+  changing the working directory or user focus. Review and fact-finding
+  agents must be read-only because sibling sessions share the working tree.
+- Verify subagent completion by retrieving their reports; pane status alone
+  is not enough.
+- For `code-review`, run Standards and Spec in separate fresh sessions
+  in parallel when a spec is available. Present their reports separately.
+  If independent delegation is unavailable, report the blocker rather
+  than substituting a single-context review.
+- If tracker setup is missing, ask the user to invoke
+  `setup-matt-pocock-skills`. Keep upstream skill files unchanged and
+  follow project scope and approval rules for setup, commits, and publishing.
+
+#### Issue tracker
+
+Specs and tickets live in GitHub Issues for `ferfalcon/multi-step-form`.
+Before publishing, see `docs/agents/issue-tracker.md` for the issue label
+and dependency conventions.
+
+#### Domain docs
+
+This repo has one bounded context. Before exploring domain work, see
+`docs/agents/domain.md` for glossary and ADR conventions.
 
 ### Modern Web Guidance
 
