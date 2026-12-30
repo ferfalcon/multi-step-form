@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Restore project skills
+
+From the repository root, restore the locked skills for Pi and Codex:
+
+```bash
+DISABLE_TELEMETRY=1 npx skills@1.10.1 install --frozen-lockfile --agent pi codex
+```
+
+The command restores `.agents/skills/` from `skills-lock.json` without
+changing the lockfile. The restored files are not tracked in Git. See the
+[third-party license and attribution index](docs/agents/third-party-licenses.md)
+for redistribution requirements.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
